@@ -1,0 +1,5 @@
+@props(['title', 'subtitle' => null])
+<div {{ $attributes->class(['ui-section-header']) }}>
+    <h2>{{ $title }}</h2>
+    @if($subtitle)<p>{{ $subtitle }}</p>@endif
+</div>

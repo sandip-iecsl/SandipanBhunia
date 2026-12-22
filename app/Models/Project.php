@@ -16,13 +16,15 @@ class Project extends Model
         'features',
         'sort_order',
         'is_featured',
-        'is_active'
+        'is_active',
+        'ui_config'
     ];
 
     protected $casts = [
         'features' => 'array',
         'is_featured' => 'boolean',
-        'is_active' => 'boolean'
+        'is_active' => 'boolean',
+        'ui_config' => 'array'
     ];
 
     // Simple helper methods

@@ -18,13 +18,15 @@ class QaAchievement extends Model
         'evidence_link',
         'sort_order',
         'is_featured',
-        'is_active'
+        'is_active',
+        'ui_config'
     ];
 
     protected $casts = [
         'achievement_date' => 'date',
         'is_featured' => 'boolean',
-        'is_active' => 'boolean'
+        'is_active' => 'boolean',
+        'ui_config' => 'array'
     ];
 
     // Simple helper methods

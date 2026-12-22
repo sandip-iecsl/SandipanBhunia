@@ -226,6 +226,12 @@
                     <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-4 mb-3">
                         <i class="fas fa-cog mr-2"></i>Settings
                     </p>
+                    <a href="{{ route('admin.ui-builder') }}" class="menu-item flex items-center px-4 py-3 text-gray-300 hover:text-white rounded-xl transition-all {{ request()->routeIs('admin.themes.*') || request()->routeIs('admin.sections.*') || request()->routeIs('admin.ui-builder') ? 'active text-white' : '' }}">
+                        <div class="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center mr-3">
+                            <i class="fas fa-palette text-pink-400"></i>
+                        </div>
+                        <span class="font-medium">UI Builder</span>
+                    </a>
                     <a href="{{ route('admin.settings') }}" class="menu-item flex items-center px-4 py-3 text-gray-300 hover:text-white rounded-xl transition-all {{ request()->routeIs('admin.settings') ? 'active text-white' : '' }}">
                         <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center mr-3">
                             <i class="fas fa-sliders-h text-indigo-400"></i>

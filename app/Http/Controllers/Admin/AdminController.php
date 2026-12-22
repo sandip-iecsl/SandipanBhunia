@@ -57,8 +57,12 @@ class AdminController extends Controller
             'password' => 'required'
         ]);
 
-        // Simple authentication - in production, use proper authentication
-        if ($request->username === 'SandipanBhunia2005' && $request->password === '@SandipanBhunia2005') {
+        $adminUser = (string) env('ADMIN_USER', '');
+        $adminPass = (string) env('ADMIN_PASS', '');
+
+        if ($adminUser !== '' && $adminPass !== ''
+            && hash_equals($adminUser, (string) $request->username)
+            && hash_equals($adminPass, (string) $request->password)) {
             session(['admin_authenticated' => true]);
             return redirect()->route('admin.dashboard');
         }

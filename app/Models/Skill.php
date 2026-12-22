@@ -16,12 +16,14 @@ class Skill extends Model
         'projects_text',
         'sort_order',
         'is_featured',
-        'is_active'
+        'is_active',
+        'ui_config'
     ];
 
     protected $casts = [
         'is_featured' => 'boolean',
-        'is_active' => 'boolean'
+        'is_active' => 'boolean',
+        'ui_config' => 'array'
     ];
 
     // Simple helper methods

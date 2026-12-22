@@ -9,6 +9,7 @@
     <div class="bg-gray-800 rounded-lg border border-gray-700 p-6">
         <form action="{{ route('admin.qa-achievements.update', $qaAchievement) }}" method="POST" class="space-y-6">
             @csrf
+            @include('admin.ui-config-partial', ['uiConfig' => $qaAchievement->ui_config])
             @method('PUT')
             
             <div class="grid md:grid-cols-2 gap-6">

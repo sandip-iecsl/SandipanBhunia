@@ -9,6 +9,59 @@
     <meta name="description"
         content="@yield('description', $settings['site_description'] ?? 'Passionate full-stack developer skilled in PHP, Laravel, MySQL, and modern web technologies.')">
 
+    @php
+        $themeVariables = $themeCssVariables ?? ['light' => [], 'dark' => []];
+    @endphp
+    <style id="dynamic-theme-tokens">
+        :root {
+            @foreach(($themeVariables['light'] ?? []) as $token => $value)
+                {{ $token }}: {!! $value !!};
+            @endforeach
+        }
+        [data-theme="dark"], body.dark-mode {
+            @foreach(($themeVariables['dark'] ?? []) as $token => $value)
+                {{ $token }}: {!! $value !!};
+            @endforeach
+        }
+        body {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body, Inter), sans-serif;
+            font-size: calc(1rem * var(--font-scale, 1));
+        }
+        h1,h2,h3,h4,h5,h6 { font-family: var(--font-heading, Inter), sans-serif; }
+        .dynamic-card {
+            border-radius: var(--card-radius);
+            border-width: var(--card-border-width);
+            border-style: solid;
+            border-color: var(--border-color);
+            background: var(--surface-card);
+            box-shadow: var(--card-shadow);
+            backdrop-filter: blur(var(--card-blur));
+            -webkit-backdrop-filter: blur(var(--card-blur));
+        }
+        .dynamic-card:hover { transform: var(--hover-transform); }
+        .ui-card { position: relative; padding: 1.25rem; color: var(--text-primary); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
+        .ui-card-glass { background: var(--surface-card); border: var(--card-border-width) solid var(--border-color); border-radius: var(--card-radius); backdrop-filter: blur(var(--card-blur)); box-shadow: var(--card-shadow); }
+        .ui-card-neo { background: var(--surface-card); border: calc(var(--card-border-width) + 2px) solid var(--text-primary); border-radius: 6px; box-shadow: 7px 7px 0 var(--accent-primary); }
+        .ui-card-minimal { background: transparent; border: var(--card-border-width) solid var(--border-color); border-radius: var(--card-radius); }
+        .ui-card-glow { background: var(--surface-card); border: var(--card-border-width) solid var(--border-color); border-radius: var(--card-radius); box-shadow: 0 0 20px color-mix(in srgb, var(--item-accent) 28%, transparent); }
+        .ui-card-elevated { background: var(--surface-card); border: var(--card-border-width) solid transparent; border-radius: var(--card-radius); box-shadow: var(--card-shadow); }
+        .ui-hover-lift:hover { transform: var(--hover-transform); }
+        .ui-hover-glow:hover { box-shadow: 0 14px 38px color-mix(in srgb, var(--item-accent) 36%, transparent); }
+        .ui-hover-tilt:hover { transform: perspective(800px) rotateX(3deg) rotateY(-3deg) translateY(-3px); }
+        .ui-hover-none:hover { transform: none; }
+        .ui-span-wide { grid-column: span 2; }
+        .ui-span-tall { grid-row: span 2; }
+        .ui-badge { display:inline-flex; align-items:center; border-radius:999px; padding:.25rem .65rem; background:var(--badge-color, var(--accent-primary)); color:white; font-size:.78rem; font-weight:700; }
+        .ui-button { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:var(--btn-radius); padding:.7rem 1rem; text-decoration:none; border:1px solid transparent; font-weight:700; }
+        .ui-button-primary { background:linear-gradient(135deg,var(--gradient-start),var(--gradient-end)); color:white; }
+        .ui-button-outline { border-color:var(--border-color); color:var(--text-primary); background:var(--surface-card); }
+        .ui-section-header { text-align:center; margin-bottom:2rem; }
+        .ui-section-header h2 { color:var(--text-primary); font-size:clamp(1.8rem,4vw,2.8rem); }
+        .ui-section-header p { color:var(--text-secondary); }
+    </style>
+
     <!-- Bootstrap CSS -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
 
@@ -3456,7 +3509,7 @@
     </style>
 </head>
 
-<body>
+<body data-theme="light">
 
     <!-- Navigation -->
     <nav class="navbar navbar-expand-lg navbar-custom" id="mainNavbar">
@@ -3781,6 +3834,7 @@
             isDarkMode = !isDarkMode;
             localStorage.setItem('darkMode', isDarkMode);
             document.body.classList.toggle('dark-mode', isDarkMode);
+            document.body.dataset.theme = isDarkMode ? 'dark' : 'light';
         }
 
         // Initialize theme
@@ -3789,6 +3843,7 @@
             isDarkMode = true;
         }
         document.body.classList.toggle('dark-mode', isDarkMode);
+        document.body.dataset.theme = isDarkMode ? 'dark' : 'light';
 
         // Navbar scroll effect with proper class and fixed padding
         window.addEventListener('scroll', function () {

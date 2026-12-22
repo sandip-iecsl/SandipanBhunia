@@ -15,13 +15,15 @@ class UpcomingProject extends Model
         'status',
         'current_phase',
         'milestones',
-        'is_active'
+        'is_active',
+        'ui_config'
     ];
 
     protected $casts = [
         'expected_completion' => 'date',
         'milestones' => 'array',
-        'is_active' => 'boolean'
+        'is_active' => 'boolean',
+        'ui_config' => 'array'
     ];
 
     // Simple helper methods

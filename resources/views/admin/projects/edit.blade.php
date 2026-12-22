@@ -9,6 +9,7 @@
     <div class="bg-gray-800 rounded-lg border border-gray-700 p-6">
         <form action="{{ route('admin.projects.update', $project) }}" method="POST" enctype="multipart/form-data" class="space-y-6">
             @csrf
+            @include('admin.ui-config-partial', ['uiConfig' => $project->ui_config])
             @method('PUT')
             
             <div class="grid md:grid-cols-2 gap-6">

@@ -9,6 +9,7 @@
     <div class="bg-gray-800 rounded-lg border border-gray-700 p-6">
         <form action="{{ route('admin.upcoming-projects.store') }}" method="POST" class="space-y-6">
             @csrf
+            @include('admin.ui-config-partial')
             
             <!-- Title -->
             <div>

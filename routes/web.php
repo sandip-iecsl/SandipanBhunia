@@ -8,6 +8,8 @@ use App\Http\Controllers\Admin\UpcomingProjectController;
 use App\Http\Controllers\Admin\SkillController;
 use App\Http\Controllers\Admin\QaAchievementController;
 use App\Http\Controllers\Admin\CvController;
+use App\Http\Controllers\Admin\ThemeController;
+use App\Http\Controllers\Admin\PageSectionController;
 
 // Simple health check route
 Route::get('/health', function () {
@@ -322,5 +324,18 @@ Route::prefix('secret-gateway')->group(function () {
         Route::resource('skills', SkillController::class, ['as' => 'admin']);
         Route::resource('qa-achievements', QaAchievementController::class, ['as' => 'admin']);
         Route::resource('cvs', CvController::class, ['as' => 'admin'])->except(['create', 'show', 'edit']);
+
+        Route::get('/ui-builder', [ThemeController::class, 'index'])->name('admin.ui-builder');
+        Route::get('/ui-builder/themes', [ThemeController::class, 'index'])->name('admin.themes.index');
+        Route::post('/ui-builder/themes', [ThemeController::class, 'store'])->name('admin.themes.store');
+        Route::get('/ui-builder/themes/{theme}/edit', [ThemeController::class, 'edit'])->name('admin.themes.edit');
+        Route::put('/ui-builder/themes/{theme}', [ThemeController::class, 'update'])->name('admin.themes.update');
+        Route::post('/ui-builder/themes/{theme}/duplicate', [ThemeController::class, 'duplicate'])->name('admin.themes.duplicate');
+        Route::post('/ui-builder/themes/{theme}/activate', [ThemeController::class, 'activate'])->name('admin.themes.activate');
+        Route::delete('/ui-builder/themes/{theme}', [ThemeController::class, 'destroy'])->name('admin.themes.destroy');
+        Route::post('/ui-builder/themes/reset', [ThemeController::class, 'reset'])->name('admin.themes.reset');
+        Route::get('/ui-builder/sections', [PageSectionController::class, 'index'])->name('admin.sections.index');
+        Route::put('/ui-builder/sections/{section}', [PageSectionController::class, 'update'])->name('admin.sections.update');
+        Route::post('/ui-builder/sections/reorder', [PageSectionController::class, 'reorder'])->name('admin.sections.reorder');
     });
 });

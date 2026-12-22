@@ -15,6 +15,12 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
+        $this->call([
+            ThemeSeeder::class,
+            PortfolioSeeder::class,
+            SettingsSeeder::class,
+        ]);
+
         // User::factory(10)->create();
 
         User::factory()->create([
